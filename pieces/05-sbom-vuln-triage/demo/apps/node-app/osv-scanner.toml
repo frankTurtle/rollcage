@@ -1,0 +1,9 @@
+# These pins are vulnerable on purpose: this app is the scan target for the piece 05 SBOM + vulnerability
+# triage demo (grype must find something). It is never installed, built or deployed.
+# This file tells OSV-Scanner (and OpenSSF Scorecard) that the whole fixture is accepted. Grype ignores it.
+
+# Applies only to manifests in this directory: every npm package here is part of the fixture.
+[[PackageOverrides]]
+ecosystem = "npm"
+vulnerability.ignore = true
+reason = "Intentionally vulnerable demo fixture for piece 05; never installed or run."
