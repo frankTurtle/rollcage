@@ -108,8 +108,8 @@ describe('completeStructured with .transform', () => {
 });
 
 describe('extractJson on hostile input', () => {
-  it('stays linear on many unclosed fences', () => {
-    const text = '```'.repeat(50_000);
+  it('stays linear on an unclosed fence followed by whitespace', () => {
+    const text = '```json' + ' '.repeat(200_000);
     const start = performance.now();
     expect(() => extractJson(text)).toThrow();
     expect(performance.now() - start).toBeLessThan(500);

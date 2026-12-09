@@ -12,13 +12,9 @@ export interface StructuredResult<T> {
 
 /** Pull a JSON object out of model text, tolerating a ```json fence. */
 export function extractJson(text: string): unknown {
-  // indexOf, not a lazy regex: a regex over many unclosed fences backtracks polynomially (CodeQL js/polynomial-redos).
-  const FENCE = '```';
-  const open = text.indexOf(FENCE);
-  const close = open === -1 ? -1 : text.indexOf(FENCE, open + FENCE.length);
-  if (close === -1) return JSON.parse(text.trim());
-  let body = text.slice(open + FENCE.length, close);
-  if (body.startsWith('json')) body = body.slice('json'.length);
+  // split, not a lazy regex: the regex backtracked polynomially on unclosed fences (CodeQL js/polynomial-redos).
+  const parts = text.split('```');
+  const body = parts.length < 3 ? text : (parts[1] as string).replace(/^json/, '');
   return JSON.parse(body.trim());
 }
 
