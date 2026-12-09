@@ -198,7 +198,7 @@ const template12 = (ctx, name) =>
 /** The piece actions install pnpm through corepack, so the caller only needs the step when its own
  * package.json pins pnpm; without a pin, pnpm/action-setup fails on a non-pnpm repo. */
 const dropPnpmSetup = (ctx, text) =>
-  ctx.detected.usesPnpm ? text : text.replace(/^\s*- uses: pnpm\/action-setup@.*\n/gm, '');
+  ctx.detected.usesPnpm ? text : text.replace(/^[ \t]*- uses: pnpm\/action-setup@.*\n/gm, '');
 
 const ROLLCAGE_WORKFLOW_JOBS = {
   '01': {
