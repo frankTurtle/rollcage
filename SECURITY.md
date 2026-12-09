@@ -20,7 +20,8 @@ please report it here.
   use only AWS's documented example credentials and obviously fake tokens.
 - Tests make no network calls. Live LLM and AWS access are opt-in.
 - Tools that act on AWS default to dry-run.
-- Known-vulnerable pins under `pieces/05-sbom-vuln-triage/demo/apps/` are on purpose: they are the
+- Known-vulnerable pins under `pieces/05-sbom-vuln-triage/demo/apps/` (and the SBOM fixtures of them in
+  `pieces/05-sbom-vuln-triage/fixtures/`) are on purpose: they are the
   scan target for the piece 05 demo and are never installed or run. Their `osv-scanner.toml` files
   record that, and every other accepted advisory, with a reason.
 
