@@ -140,7 +140,8 @@ function fallbackModelOutput(incident: Incident, events: TimelineEvent[]): Model
   };
 }
 
-const cell = (text: string): string => text.replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|');
+// Escape backslashes too, or an input ending in `\` would turn our `\|` back into a cell break.
+const cell = (text: string): string => text.replace(/\s*\n\s*/g, ' ').replace(/[\\|]/g, '\\$&');
 
 function render(args: {
   incident: Incident;
