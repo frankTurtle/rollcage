@@ -210,11 +210,12 @@ No test downloads a model or uses the network. Chroma telemetry is switched off 
 
 ### Runtime dependencies
 
-| Package    | Why                                                                         |
-| ---------- | --------------------------------------------------------------------------- |
-| `chromadb` | Vector store, and the optional ONNX MiniLM embedder used in live mode.      |
-| `pydantic` | Validate model output and config.                                           |
-| `pyyaml`   | Read `rag.yml`.                                                             |
+| Package      | Why                                                                            |
+| ------------ | ------------------------------------------------------------------------------ |
+| `chromadb`   | Vector store, and the optional ONNX MiniLM embedder used in live mode.         |
+| `pydantic`   | Validate model output and config.                                              |
+| `pyyaml`     | Read `rag.yml`.                                                                |
+| `meteorjson` | Patched stand-in for `orjson`, which `chromadb` imports. See `pyproject.toml`. |
 
 Dev only: `pytest`, `pytest-cov`, `mypy`, `ruff`. The Anthropic call uses the standard library.
 `pnpm` only wraps the commands; the Python project is managed by `uv` (`uv.lock` is committed).
