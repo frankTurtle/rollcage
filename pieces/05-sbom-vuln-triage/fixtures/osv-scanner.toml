@@ -556,6 +556,10 @@ reason = "Test fixture SBOM of the piece 05 demo (Pillow); never installed or ru
 id = "PYSEC-2026-457"
 reason = "Test fixture SBOM of the piece 05 demo (Pillow); never installed or run."
 
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "Test fixture SBOM of the piece 05 demo (Pillow); never installed or run."
+
 
 # PyYAML
 [[IgnoredVulns]]

@@ -557,6 +557,10 @@ reason = "Intentional demo fixture (Pillow); never installed or run."
 id = "PYSEC-2026-457"
 reason = "Intentional demo fixture (Pillow); never installed or run."
 
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "Intentional demo fixture (Pillow); never installed or run."
+
 
 # PyYAML
 [[IgnoredVulns]]

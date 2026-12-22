@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Piece 11 no longer installs `orjson`.** `chromadb` imports it, and it has four open advisories,
+  one critical, with no fixed release. The lockfile now uses
+  [`meteorjson`](https://github.com/trailofbits/meteorjson), the Trail of Bits fork with the fixes.
+
 ## 0.17.0 (2026-12-22)
 
 - **Piece 16, the fix verifier: a check on how a scan went green.** We reproduced a gap with the
