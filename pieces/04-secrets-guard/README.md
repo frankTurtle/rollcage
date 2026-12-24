@@ -189,8 +189,9 @@ instead of being reported as out of scope. It only reads the owner name and last
 
 - The webhook endpoint is a public Lambda Function URL with no AWS auth. The HMAC signature is the
   only gate, so the webhook secret must be long and random (the stack generates one).
-- Raw bodies are verified before they are parsed. The secret is never logged, notified or stored;
-  only a SHA-256 of the key id and its last four characters are kept.
+- Raw bodies are verified before they are parsed. The secret is never logged, notified or stored.
+  The audit record keeps the key id's last four characters, the IAM user name, and one SHA-256 over
+  the repository, alert number and key id.
 - All tests use fakes. No test calls AWS or GitHub.
 - Lambda audit records go to a DynamoDB table with a conditional put, not into the hash chain the
   local logs use (see `docs/decisions/0005`). The table is retained when the stack is deleted.
@@ -198,14 +199,15 @@ instead of being reported as out of scope. It only reads the owner name and last
   environment. SDK clients are built on first use, so a request rejected at the signature check
   builds none of them.
 - GitHub details were checked against the current docs on 2026-11-24, and AWS details on
-  2026-11-25 (see `docs/sources.md`). What is still unverified is listed under "Verify before you
-  deploy".
+  2026-11-25 (see `docs/sources.md`). What is still unverified is listed under "Verified on AWS".
 
 ### Verified on AWS
 
 Deployed and tested once on 2026-11-25 (see DEPLOY.md): the IAM user-path scoping, the Function URL,
 the bundled Node 24 handler, deactivation, tagging and the audit table all worked against real AWS.
-GitHub's own delivery and the teardown commands are still untested.
+The alerts were signed test requests, and the key belonged to a canary IAM user with no permissions.
+The stack was redeployed on 2026-12-14 with the scoped role in
+[infra/deploy-access](../../infra/deploy-access/README.md), and a bad signature still got a 401.
 
 Checked against AWS documentation on 2026-11-25:
 
@@ -222,16 +224,17 @@ Checked against AWS documentation on 2026-11-25:
 
 Still unverified, so check them before you deploy:
 
-- That the IAM actions work with the user-path ARN scoping in the template. AWS's authorization
-  page was only partly readable (the user resource type was confirmed from a summary of it).
+- A real secret scanning alert delivered by GitHub, including whether its payload carries the key.
+- The teardown commands in DEPLOY.md.
 - Whether AWS's quarantine policy and this function interact in any way you care about (it is
   attached to the exposed user and restricts that user's own actions).
-- A real deployment in a sandbox account. Nothing here has run against AWS.
 
 ### Status
 
-Draft for review. Not deployed, and never run against AWS or a real GitHub webhook. The demo runs
-the real handler and the real gitleaks binary against fakes and a temporary repository.
+Draft for review. The AWS app was deployed and tested once, on 2026-11-25, with signed test alerts
+and a canary IAM user (see "Verified on AWS"). It has not yet handled an alert sent by GitHub. The
+demo runs the real handler and the real gitleaks binary against fakes and a temporary repository, so
+it touches neither AWS nor GitHub.
 
 ### Strict rescan
 
