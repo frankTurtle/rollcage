@@ -2,12 +2,12 @@
 
 Deploy this in a sandbox AWS account first. It was deployed and tested end to end once, on
 2026-11-25, in us-east-1, with a signed test webhook against a permissionless canary IAM user.
-That test found one bug (a `#` in an IAM tag value), which is fixed. Everything below is IaC, so
-one command removes it.
+That test found one bug (a `#` in an IAM tag value), which is fixed. Everything below is IaC, and
+the commands under "Tear down" remove it.
 
 ## What it creates
 
-One stack, `secrets-guard`, with:
+One stack, `rollcage-secrets-guard`, with:
 
 | Resource                    | Purpose                                                              |
 | --------------------------- | -------------------------------------------------------------------- |
@@ -28,8 +28,8 @@ https://aws.amazon.com/secrets-manager/pricing/ and https://aws.amazon.com/dynam
 
 ## Before you deploy, verify
 
-See "Verify before you deploy" in the README. In short: the IAM user-path scoping has not been run
-against AWS, and nothing here has been deployed.
+See "Verified on AWS" in the README. In short: the stack has been deployed and tested with signed
+test alerts, but not with an alert delivered by GitHub.
 
 ## Steps
 
@@ -93,10 +93,13 @@ Never put a real key in a document, a screen recording or a shared terminal.
 ```bash
 aws iam delete-access-key --user-name leak-test --access-key-id <id>   # if one still exists
 aws cloudformation delete-stack --stack-name rollcage-secrets-guard-canary
-sam delete --stack-name rollcage-secrets-guard --no-prompts
+aws cloudformation delete-stack --stack-name rollcage-secrets-guard
 ```
 
 With `RetainAuditTable=false` the audit table goes with the stack. If you deployed with the default
 (`true`), export what you need first, then run `aws dynamodb delete-table`. Also remove the webhook
-in GitHub and any email subscription. `sam delete` leaves the shared SAM artifact bucket alone.
-The teardown commands have not been run on this stack yet. The scoped profile can run all three.
+in GitHub. The teardown commands have not been run on this stack yet.
+
+Use `delete-stack` with the scoped profile. `sam delete` also removes the uploaded code from the
+SAM artifact bucket, and the scoped role has no `s3:DeleteObject`, so it would stop before it
+reaches the stack. `delete-stack` leaves that code under `rollcage-secrets-guard/` in the bucket.
