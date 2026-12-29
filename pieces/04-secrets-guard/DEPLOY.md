@@ -98,7 +98,7 @@ aws cloudformation delete-stack --stack-name rollcage-secrets-guard
 
 With `RetainAuditTable=false` the audit table goes with the stack. If you deployed with the default
 (`true`), export what you need first, then run `aws dynamodb delete-table`. Also remove the webhook
-in GitHub. The teardown commands have not been run on this stack yet.
+in GitHub. The demo stack was taken down in December 2026.
 
 Use `delete-stack` with the scoped profile. `sam delete` also removes the uploaded code from the
 SAM artifact bucket, and the scoped role has no `s3:DeleteObject`, so it would stop before it

@@ -208,6 +208,7 @@ the bundled Node 24 handler, deactivation, tagging and the audit table all worke
 The alerts were signed test requests, and the key belonged to a canary IAM user with no permissions.
 The stack was redeployed on 2026-12-14 with the scoped role in
 [infra/deploy-access](../../infra/deploy-access/README.md), and a bad signature still got a 401.
+It was taken down in December 2026.
 
 Checked against AWS documentation on 2026-11-25:
 
