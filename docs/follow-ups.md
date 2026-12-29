@@ -41,11 +41,6 @@ Out of scope for the first version, in rough order of value:
 ## Needs the maintainer
 
 - Piece 14: the rubric levels and default weights are drafts.
-- AWS: three demo stacks run in us-east-1 (`rollcage-secrets-guard`, its canary, and
-  `rollcage-aws-cost-explainer` in fixture mode). A reminder to tear them down is set for
-  2026-12-28. They are deployed with the scoped `rollcage-deploy` profile
-  ([infra/deploy-access](../infra/deploy-access/README.md)), not the root user.
-
 - Repository settings: add topics. CodeQL and Scorecard run from workflows, so do not also turn on
   CodeQL default setup.
 

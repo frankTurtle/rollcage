@@ -8,6 +8,8 @@
 - **Piece 04 docs match the AWS test.** The README and DEPLOY.md still said the app had never run
   against AWS, after the 2026-11-25 test. The teardown steps now use `aws cloudformation
   delete-stack`, because `sam delete` also deletes from S3 and the scoped deploy role cannot.
+- **The AWS demo stacks are down.** The secrets guard, its canary and the cost explainer were taken
+  down in December 2026, and the READMEs no longer say they are running.
 
 ## 0.17.0 (2026-12-22)
 

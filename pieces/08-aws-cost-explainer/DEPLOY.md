@@ -125,4 +125,4 @@ aws secretsmanager delete-secret --secret-id rollcage/cost-explainer/slack   # i
 ```
 
 Remove any email subscription you no longer want. `sam delete` leaves the shared SAM artifact
-bucket alone. The teardown commands have not been run on this stack.
+bucket alone. The demo stack was taken down in December 2026.

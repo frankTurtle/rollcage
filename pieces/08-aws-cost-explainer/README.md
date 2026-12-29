@@ -224,6 +224,7 @@ the default.
 
 ### Status
 
-Runs live on AWS since 2026-12-14: read-only Cost Explorer, and the summary is written by the model
+Ran live on AWS from 2026-12-14 until it was taken down later that month: read-only Cost Explorer,
+and the summary was written by the model
 (the Lambda reads the key from Secrets Manager; its first live invoke logged `summarySource: model`). Tests use fakes
 and fixtures.
